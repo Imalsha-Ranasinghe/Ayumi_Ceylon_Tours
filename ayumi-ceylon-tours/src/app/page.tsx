@@ -1,367 +1,110 @@
+import Link from "next/link";
+import { ArrowUpRight, Heart, Languages, Route } from "lucide-react";
+import { SiteNav, SiteFooter } from "@/components/site-nav";
+import TripPlanner from "@/components/trip-planner";
+import { destinations, trips, IMG } from "@/lib/data";
 
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Compass,
-  Heart,
-  Mountain,
-  Palmtree,
-  ShieldCheck,
-  Sparkles,
-  Waves,
-} from "lucide-react";
-
-import SiteHeader from "@/components/site-header";
-import Reveal from "@/components/reveal";
-
-const destinations = [
-  {
-    name: "Sigiriya",
-    subtitle: "Ancient wonders & heritage",
-    image:
-      "https://images.unsplash.com/photo-1513415564515-763d91423bdd?w=900&q=85",
-    className: "destination-large",
-  },
-  {
-    name: "Ella",
-    subtitle: "Mountains & scenic journeys",
-    image:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&q=85",
-    className: "",
-  },
-  {
-    name: "Galle",
-    subtitle: "Coastal charm & history",
-    image:
-      "https://images.unsplash.com/photo-1519046904884-53103b34b206?w=900&q=85",
-    className: "",
-  },
-  {
-    name: "Mirissa",
-    subtitle: "Tropical beaches & relaxation",
-    image:
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=85",
-    className: "",
-  },
-];
-
-const experiences = [
-  {
-    icon: <Mountain />,
-    title: "Adventure & Nature",
-    description: "Discover scenic mountains, waterfalls and beautiful hiking trails.",
-  },
-  {
-    icon: <Compass />,
-    title: "Culture & Heritage",
-    description: "Experience ancient cities, temples and Sri Lankan traditions.",
-  },
-  {
-    icon: <Palmtree />,
-    title: "Wildlife & Safari",
-    description: "Explore national parks and encounter incredible wildlife.",
-  },
-  {
-    icon: <Waves />,
-    title: "Beach Escapes",
-    description: "Relax on tropical beaches and enjoy the Indian Ocean.",
-  },
-];
-
-const reasons = [
-  {
-    icon: <Heart />,
-    title: "Personalized Experiences",
-    description: "Trips thoughtfully planned around your interests and travel style.",
-  },
-  {
-    icon: <ShieldCheck />,
-    title: "Reliable Travel Support",
-    description: "Helpful local assistance throughout your Sri Lankan journey.",
-  },
-  {
-    icon: <Sparkles />,
-    title: "Authentic Discoveries",
-    description: "Explore the island beyond the ordinary tourist experience.",
-  },
-];
+const perks = [
+  [Heart, "Made for you", "Every day is planned around your interests and pace.", "#FF6B5B", "#FFECE8"],
+  [Route, "Private journeys", "Your own route, guide and driver. Change anything.", "#12B5A6", "#DDF6F3"],
+  [Languages, "One local team", "Help before and during your trip, from arrival to departure.", "#FFA800", "#FFF3D1"],
+] as const;
 
 export default function Home() {
   return (
     <>
-      <SiteHeader />
-
-      <main>
-        {/* HERO SECTION */}
-        <section className="hero" id="home">
-          <div className="hero-overlay" />
-
-          <div className="hero-content">
-            <span className="eyebrow hero-eyebrow">
-              <span className="eyebrow-line" />
-              YOUR JOURNEY BEGINS HERE
-            </span>
-
-            <h1>
-              Discover the
-              <br />
-              <em>Magic</em> of Sri Lanka
-            </h1>
-
-            <p>
-              From misty mountains to golden shores, experience
-              the beauty, culture and unforgettable moments of
-              the Pearl of the Indian Ocean.
-            </p>
-
-            <div className="hero-actions">
-              <a href="#destinations" className="button button-gold">
-                Explore Sri Lanka <ArrowUpRight size={18} />
-              </a>
-
-              <a href="#experiences" className="hero-secondary">
-                Discover Experiences <ArrowRight size={17} />
-              </a>
+      <style>{`@keyframes slide{to{transform:translateX(-50%)}}`}</style>
+      <SiteNav />
+      <main className="overflow-hidden bg-white text-[#12313B]">
+        <section className="relative bg-gradient-to-br from-[#bbbcf8] via-[#d4ffd2] to-[#f9fcd2] px-[6%] pb-20 pt-36">
+          <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold shadow">
+                <span className="size-2.5 rounded-full bg-[#2DB57A]" /> Private tours across Sri Lanka
+              </span>
+              <h1 className="mt-6 text-[clamp(3.2rem,8vw,7rem)] font-extrabold leading-[.95] tracking-[-.05em]">
+                A little island.{" "}
+                <span className="bg-gradient-to-r from-[#FF6B5B] via-[#FFA800] to-[#12B5A6] bg-clip-text text-transparent">A whole world.</span>
+              </h1>
+              <p className="mt-6 max-w-xl text-lg leading-8 text-[#12313B]/75">
+                Ride the tea-country railway, wander through living history and find your own quiet stretch of the Indian Ocean.
+              </p>
+              <div className="mt-9 flex flex-wrap gap-4">
+                <a href="#planner" className="inline-flex min-h-14 items-center gap-2 rounded-full bg-[#FF6B5B] px-8 font-bold text-white shadow-xl shadow-[#FF6B5B]/30 transition hover:-translate-y-1">Plan my trip <ArrowUpRight size={18} /></a>
+                <Link href="/destinations" className="inline-flex min-h-14 items-center rounded-full bg-white px-8 font-bold shadow transition hover:-translate-y-1">Explore places</Link>
+              </div>
             </div>
-          </div>
-
-          <div className="hero-bottom">
-            <span>AN ISLAND FULL OF WONDERS</span>
-            <span>07°52&apos; N — 80°46&apos; E</span>
-          </div>
-
-          <div className="hero-scroll">
-            <span />
-            SCROLL TO EXPLORE
+            <div className="relative grid h-[460px] grid-cols-2 gap-4 sm:h-[560px]">
+              <div className="row-span-2 rotate-[-3deg] overflow-hidden rounded-[2rem] shadow-2xl"><div className="h-full bg-cover bg-center" style={{ backgroundImage: `url(${IMG.sigiriya})` }} /></div>
+              <div className="rotate-[3deg] overflow-hidden rounded-[2rem] shadow-2xl"><div className="h-full bg-cover bg-center" style={{ backgroundImage: `url(${IMG.ella})` }} /></div>
+              <div className="rotate-[-2deg] overflow-hidden rounded-[2rem] shadow-2xl"><div className="h-full bg-cover bg-center" style={{ backgroundImage: `url(${IMG.mirissa})` }} /></div>
+              <span className="absolute -left-2 top-10 rotate-[-8deg] rounded-full bg-[#FFC83D] px-5 py-2 text-sm font-extrabold shadow-lg">8 UNESCO sites</span>
+              <span className="absolute bottom-8 right-0 rotate-[6deg] rounded-full bg-white px-5 py-2 text-sm font-extrabold shadow-lg">Tea · Beaches · Wildlife</span>
+            </div>
           </div>
         </section>
 
-        {/* INTRODUCTION */}
-        <Reveal>
-          <section className="intro-section section-padding" id="story">
-            <div className="intro-label">
-              <span className="eyebrow">WELCOME TO SRI LANKA</span>
-            </div>
+        <div className="overflow-hidden bg-[#12313B] py-4 text-white" aria-hidden>
+          <div className="flex w-max gap-10 text-xl font-extrabold" style={{ animation: "slide 25s linear infinite" }}>
+            {[...destinations, ...destinations, ...destinations, ...destinations].map((d, i) => <span key={i} style={{ color: d.color }}>{d.name} ✦</span>)}
+          </div>
+        </div>
 
-            <div className="intro-content">
-              <h2>
-                A little island.
-                <br />
-                <em>A thousand stories.</em>
-              </h2>
+        <section className="mx-auto max-w-7xl px-[6%] py-24">
+          <div className="mb-10 flex items-end justify-between">
+            <h2 className="text-5xl font-extrabold tracking-tight sm:text-6xl">Places to fall in love with</h2>
+            <Link href="/destinations" className="hidden font-bold text-[#FF6B5B] sm:block">See all →</Link>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {destinations.map((d) => (
+              <Link key={d.slug} href={`/destinations/${d.slug}`} style={{ background: d.soft }} className="group rounded-[2rem] p-3 transition hover:-translate-y-2 hover:shadow-2xl">
+                <div className="h-64 overflow-hidden rounded-[1.5rem]"><div className="h-full bg-cover bg-center transition duration-700 group-hover:scale-110" style={{ backgroundImage: `url(${d.img})` }} /></div>
+                <div className="p-4">
+                  <p className="text-xs font-bold" style={{ color: d.color }}>{d.tag}</p>
+                  <h3 className="mt-1 text-3xl font-extrabold tracking-tight">{d.name}</h3>
+                  <p className="mt-1 text-sm text-[#12313B]/70">Best: {d.best} · {d.stay}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
 
-              <p>
-                Let the journey take you through ancient kingdoms,
-                lush tea plantations, vibrant culture and
-                breathtaking coastlines. Discover Sri Lanka at
-                your own pace with thoughtfully planned travel
-                experiences.
-              </p>
-
-              <a href="#destinations" className="text-link">
-                Discover Sri Lanka <ArrowUpRight size={17} />
-              </a>
-            </div>
-          </section>
-        </Reveal>
-
-        {/* DESTINATIONS */}
-        <Reveal>
-          <section className="destinations-section section-padding" id="destinations">
-            <div className="section-heading">
-              <div>
-                <span className="eyebrow">PLACES TO FALL IN LOVE WITH</span>
-                <h2>
-                  Explore the <em>Island</em>
-                </h2>
-              </div>
-
-              <a href="#booking" className="text-link">
-                Explore all destinations <ArrowUpRight size={17} />
-              </a>
-            </div>
-
-            <div className="destination-grid">
-              {destinations.map((destination, index) => (
-                <a
-                  href="#booking"
-                  className={`destination-card ${destination.className}`}
-                  key={destination.name}
-                >
-                  <div
-                    className="destination-image"
-                    style={{ backgroundImage: `url(${destination.image})` }}
-                  />
-
-                  <div className="destination-number">
-                    0{index + 1}
-                  </div>
-
-                  <div className="destination-info">
-                    <span>{destination.subtitle}</span>
-                    <h3>{destination.name}</h3>
-                  </div>
-
-                  <span className="destination-arrow">
-                    <ArrowUpRight size={20} />
-                  </span>
-                </a>
+        <section className="bg-[#E6F8F5] px-[6%] py-24">
+          <div className="mx-auto max-w-7xl">
+            <h2 className="mb-10 text-5xl font-extrabold tracking-tight sm:text-6xl">Journeys, ready to shape</h2>
+            <div className="grid gap-5 md:grid-cols-2">
+              {trips.slice(0, 2).map((t) => (
+                <Link key={t.slug} href="/trips" className="group relative block min-h-[340px] overflow-hidden rounded-[2rem] shadow-lg">
+                  <div className="absolute inset-0 bg-cover bg-center transition duration-700 group-hover:scale-105" style={{ backgroundImage: `url(${t.img})` }} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                  <span style={{ background: t.color }} className="absolute left-5 top-5 rounded-full px-4 py-1.5 text-sm font-bold text-white">{t.days} days</span>
+                  <div className="absolute bottom-6 left-6 text-white"><h3 className="text-3xl font-extrabold">{t.name}</h3><p className="text-white/85">{t.about}</p></div>
+                </Link>
               ))}
             </div>
-          </section>
-        </Reveal>
+            <Link href="/trips" className="mt-8 inline-flex items-center gap-2 font-bold text-[#12B5A6]">See all trips <ArrowUpRight size={18} /></Link>
+          </div>
+        </section>
 
-        {/* EXPERIENCES */}
-        <section className="experiences-section section-padding" id="experiences">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">FIND YOUR KIND OF JOURNEY</span>
-              <h2>
-                Experiences for <em>Everyone</em>
-              </h2>
+        <section className="mx-auto grid max-w-7xl gap-5 px-[6%] py-24 md:grid-cols-3">
+          {perks.map(([Icon, title, text, c, s]) => (
+            <div key={title} style={{ background: s }} className="rounded-[2rem] p-8">
+              <span style={{ background: c }} className="grid size-14 place-items-center rounded-2xl text-white"><Icon size={26} /></span>
+              <h3 className="mt-6 text-2xl font-extrabold">{title}</h3>
+              <p className="mt-2 leading-7 text-[#12313B]/70">{text}</p>
             </div>
-          </div>
-
-          <div className="experience-grid">
-            {experiences.map((experience, index) => (
-              <Reveal key={experience.title} delay={index * 0.12}>
-                <article className="experience-card">
-                  <div className="experience-icon">
-                    {experience.icon}
-                  </div>
-                  <h3>{experience.title}</h3>
-                  <p>{experience.description}</p>
-                  <a href="#booking">
-                    <ArrowUpRight size={19} />
-                  </a>
-                </article>
-              </Reveal>
-            ))}
-          </div>
+          ))}
         </section>
 
-        {/* FEATURED TOUR */}
-        <section className="featured-section" id="tours">
-          <div className="featured-image" />
-
-          <div className="featured-content">
-            <span className="eyebrow">A JOURNEY TO REMEMBER</span>
-            <h2>
-              The Best of
-              <br />
-              <em>Ceylon</em>
-            </h2>
-
-            <p>
-              Experience the highlights of Sri Lanka in one
-              unforgettable journey. Explore cultural treasures,
-              scenic highlands and tropical coastal escapes.
-            </p>
-
-            <div className="tour-details">
-              <div>
-                <strong>10–12</strong>
-                <span>DAYS</span>
-              </div>
-              <div>
-                <strong>Island</strong>
-                <span>DISCOVERY</span>
-              </div>
-              <div>
-                <strong>Private</strong>
-                <span>EXPERIENCE</span>
-              </div>
-            </div>
-
-            <a href="#booking" className="button button-gold">
-              Discover the Journey <ArrowUpRight size={18} />
-            </a>
-          </div>
-        </section>
-
-        {/* WHY CHOOSE US */}
-        <section className="why-section section-padding" id="about">
-          <div className="why-heading">
-            <span className="eyebrow">THE AYUMI EXPERIENCE</span>
-            <h2>
-              Travel differently.
-              <br />
-              <em>Travel meaningfully.</em>
-            </h2>
-          </div>
-
-          <div className="why-grid">
-            {reasons.map((reason) => (
-              <article className="why-card" key={reason.title}>
-                <div className="why-icon">{reason.icon}</div>
-                <h3>{reason.title}</h3>
-                <p>{reason.description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* BOOKING CTA */}
-        <section className="booking-section" id="booking">
-          <div className="booking-overlay" />
-          <div className="booking-content">
-            <span className="eyebrow">YOUR SRI LANKAN STORY AWAITS</span>
-            <h2>
-              Let&apos;s plan your
-              <br />
-              <em>dream journey.</em>
-            </h2>
-            <p>
-              Tell us what you dream of experiencing.
-              We&apos;ll help you plan a journey to remember.
-            </p>
-
-            <a href="#contact" className="button button-gold">
-              Start Planning <ArrowUpRight size={18} />
-            </a>
+        <section id="planner" className="scroll-mt-20 bg-gradient-to-br from-[#FFF3D1] via-[#FFECE8] to-[#DDF6F3] px-[6%] py-24">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="text-5xl font-extrabold tracking-tight sm:text-6xl">Plan your trip</h2>
+            <p className="mb-10 mt-3 text-lg text-[#12313B]/70">Three quick choices and we will reply with a suggested plan.</p>
+            <TripPlanner />
           </div>
         </section>
       </main>
-
-      {/* FOOTER */}
-      <footer className="site-footer" id="contact">
-        <div className="footer-main">
-          <div className="footer-brand">
-            <a href="#home" className="brand footer-logo">
-              <span className="brand-mark">A</span>
-              <span className="brand-name">
-                AYUMI
-                <small>CEYLON TOURS</small>
-              </span>
-            </a>
-
-            <p>
-              Discover Sri Lanka through meaningful journeys,
-              beautiful places and unforgettable experiences.
-            </p>
-          </div>
-
-          <div className="footer-links">
-            <h4>Explore</h4>
-            <a href="#destinations">Destinations</a>
-            <a href="#experiences">Experiences</a>
-            <a href="#tours">Tour Packages</a>
-            <a href="#about">About Us</a>
-          </div>
-
-          <div className="footer-links">
-            <h4>Get in Touch</h4>
-            <a href="#contact">Contact Us</a>
-            <a href="#booking">Plan Your Trip</a>
-            <span>Sri Lanka</span>
-          </div>
-        </div>
-
-        <div className="footer-bottom">
-          <span>© 2026 Ayumi Ceylon Tours. All rights reserved.</span>
-          <a href="#home">Back to top ↑</a>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

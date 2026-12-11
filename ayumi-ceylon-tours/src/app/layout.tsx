@@ -25,8 +25,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${headingFont.variable} ${bodyFont.variable}`}>
+    <html lang="en" className="scroll-smooth scroll-pt-24 motion-reduce:scroll-auto">
+      <body
+        className={`${headingFont.variable} ${bodyFont.variable} m-0 min-h-screen bg-white font-sans text-ink antialiased`}
+      >
         {children}
       </body>
     </html>
