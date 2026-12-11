@@ -144,8 +144,7 @@ export function SiteFooter() {
             />
           </Link>
           <p className="mb-0 mt-4 max-w-sm leading-7 text-white/65">
-            Thoughtful private journeys through Sri Lanka’s coast, culture and
-            highlands.
+            Thoughtful private journeys through Sri Lanka coast, culture and highlands.
           </p>
         </div>
 
@@ -168,8 +167,8 @@ export function SiteFooter() {
       </div>
 
       <div className="mx-auto flex max-w-7xl flex-col justify-between gap-2 pt-4 text-xs text-white/50 sm:flex-row">
-        <span>© 2026 Ayumi Ceylon Tours. All rights reserved.</span>
-        <Link href="/" className="transition hover:text-white">Back to home ↑</Link>
+        <span>&copy; 2026 Ayumi Ceylon Tours. All rights reserved.</span>
+        <Link href="/" className="transition hover:text-white">Back to home</Link>
       </div>
     </footer>
   );

@@ -1,38 +1,20 @@
-import Link from "next/link";
-import { ArrowUpRight, CalendarDays, Clock } from "lucide-react";
 import { SiteNav, SiteFooter } from "@/components/site-nav";
-import { destinations } from "@/lib/data";
+import DestinationBrowser from "@/components/destination-browser";
 
-export const metadata = { title: "Destinations | Ayumi Ceylon Tours" };
+export const metadata = { title: "Destinations | Sri Lanka Tours" };
 
 export default function Page() {
   return (
     <>
       <SiteNav />
-      <main className="bg-gradient-to-b from-[#FFF6E5] to-white px-[6%] pb-24 pt-40 text-[#12313B]">
+      <main className="bg-gradient-to-b from-[#E9F7F3] via-white to-white px-[6%] pb-24 pt-32 text-[#12313B] sm:pt-40">
         <div className="mx-auto max-w-7xl">
-          <h1 className="text-6xl font-extrabold tracking-tight sm:text-8xl">Destinations</h1>
-          <p className="mt-3 text-xl text-[#12313B]/60">Pick a place and build your journey around it.</p>
-          <div className="mt-14 space-y-6">
-            {destinations.map((d, i) => (
-              <Link key={d.slug} href={`/destinations/${d.slug}`} style={{ background: d.soft }} className="group grid overflow-hidden rounded-[2.5rem] p-3 transition hover:-translate-y-1 hover:shadow-2xl md:grid-cols-2">
-                <div className={`h-72 overflow-hidden rounded-[2rem] md:h-96 ${i % 2 ? "md:order-2" : ""}`}>
-                  <div className="h-full bg-cover bg-center transition duration-700 group-hover:scale-105" style={{ backgroundImage: `url(${d.img})` }} />
-                </div>
-                <div className="flex flex-col justify-center p-8 sm:p-12">
-                  <span style={{ background: d.color }} className="w-fit rounded-full px-4 py-1.5 text-sm font-bold text-white">{d.region}</span>
-                  <h2 className="mt-4 text-5xl font-extrabold tracking-tight">{d.name}</h2>
-                  <p className="mt-1 font-semibold" style={{ color: d.color }}>{d.tag}</p>
-                  <p className="mt-4 max-w-md leading-8 text-[#12313B]/75">{d.overview.split(". ")[0]}.</p>
-                  <div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold">
-                    <span className="inline-flex items-center gap-1.5"><CalendarDays size={16} /> {d.best}</span>
-                    <span className="inline-flex items-center gap-1.5"><Clock size={16} /> {d.stay}</span>
-                  </div>
-                  <span style={{ color: d.color }} className="mt-6 inline-flex items-center gap-2 font-bold">See full details <ArrowUpRight size={18} /></span>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <span className="rounded-full bg-white px-4 py-2 text-xs font-bold text-[#087F78] shadow-sm">Explore the island</span>
+          <h1 className="mt-5 text-balance text-5xl font-extrabold tracking-tight sm:text-7xl">Discover Sri Lanka</h1>
+          <p className="mb-8 mt-4 max-w-2xl text-base leading-8 text-[#12313B]/65 sm:text-lg">
+            From ancient cities and tea-covered hills to the beaches of the south, find a place that fits your interests and the season of your trip.
+          </p>
+          <DestinationBrowser />
         </div>
       </main>
       <SiteFooter />

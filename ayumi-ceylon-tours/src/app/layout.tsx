@@ -14,9 +14,8 @@ const bodyFont = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Ayumi Ceylon Tours | Discover Sri Lanka",
-  description:
-    "Discover the beauty of Sri Lanka with Ayumi Ceylon Tours. Explore cultural heritage, breathtaking landscapes and unforgettable travel experiences.",
+  title: "Sri Lanka Tours | Ayumi Ceylon Tours",
+  description: "Plan a private Sri Lanka journey through heritage, tea country, wildlife and beaches.",
 };
 
 export default function RootLayout({
