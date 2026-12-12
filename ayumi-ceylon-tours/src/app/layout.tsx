@@ -14,9 +14,8 @@ const bodyFont = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Ayumi Ceylon Tours | Discover Sri Lanka",
-  description:
-    "Discover the beauty of Sri Lanka with Ayumi Ceylon Tours. Explore cultural heritage, breathtaking landscapes and unforgettable travel experiences.",
+  title: "Sri Lanka Tours | Ayumi Ceylon Tours",
+  description: "Plan a private Sri Lanka journey through heritage, tea country, wildlife and beaches.",
 };
 
 export default function RootLayout({
@@ -25,8 +24,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${headingFont.variable} ${bodyFont.variable}`}>
+    <html lang="en" className="scroll-smooth scroll-pt-24 motion-reduce:scroll-auto">
+      <body
+        className={`${headingFont.variable} ${bodyFont.variable} m-0 min-h-screen bg-white font-sans text-ink antialiased`}
+      >
         {children}
       </body>
     </html>
