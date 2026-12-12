@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import ChatWidget from "@/components/chat-widget";
 import "./globals.css";
 
 const headingFont = Cormorant_Garamond({
@@ -29,6 +30,7 @@ export default function RootLayout({
         className={`${headingFont.variable} ${bodyFont.variable} m-0 min-h-screen bg-white font-sans text-ink antialiased`}
       >
         {children}
+        <ChatWidget />
       </body>
     </html>
   );
