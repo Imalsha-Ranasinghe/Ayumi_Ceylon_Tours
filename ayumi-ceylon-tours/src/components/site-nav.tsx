@@ -11,6 +11,7 @@ const links = [
   ["/destinations", "Destinations"],
   ["/trips", "Trips"],
   ["/gallery", "Gallery"],
+  ["/#about", "About"],
 ] as const;
 
 export function SiteNav() {
@@ -61,8 +62,8 @@ export function SiteNav() {
 
         <div className="flex items-center gap-2">
           <Link
-            href="/#planner"
-            className="hidden min-h-11 items-center gap-2 rounded-full bg-[#FF6B5B] px-5 text-sm font-bold text-white shadow-md shadow-[#FF6B5B]/20 transition duration-200 hover:-translate-y-0.5 hover:bg-[#ee594c] hover:shadow-lg sm:inline-flex"
+            href="/plan#planner"
+            className="hidden min-h-11 items-center gap-2 rounded-full bg-[#086483] px-5 text-sm font-bold text-white shadow-md shadow-[#086483]/20 transition duration-200 hover:-translate-y-0.5 hover:bg-[#28b2d1] hover:shadow-lg sm:inline-flex"
           >
             Plan my trip <ArrowUpRight size={16} />
           </Link>
@@ -111,9 +112,9 @@ export function SiteNav() {
                 );
               })}
               <Link
-                href="/#planner"
+                href="/plan#planner"
                 onClick={closeMenu}
-                className="mt-1 inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[#FF6B5B] px-5 text-sm font-bold text-white transition hover:bg-[#ee594c]"
+                className="mt-1 inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[#086483] px-5 text-sm font-bold text-white transition hover:bg-[#28b2d1]"
               >
                 Plan my trip <ArrowUpRight size={16} />
               </Link>
@@ -159,7 +160,7 @@ export function SiteFooter() {
 
         <div className="flex flex-col items-start gap-2.5">
           <h2 className="mb-1 text-base font-extrabold text-white">Start planning</h2>
-          <Link href="/#planner" className="transition hover:text-[#A9E4D0]">
+          <Link href="/plan#planner" className="transition hover:text-[#A9E4D0]">
             Tell us what you love
           </Link>
           <span>Made with care in Sri Lanka</span>

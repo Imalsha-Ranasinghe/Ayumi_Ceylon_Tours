@@ -34,7 +34,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 <h1 className="mt-5 text-6xl font-extrabold tracking-tight sm:text-8xl">{destination.name}</h1>
                 <p className="mt-2 text-lg text-white/90 sm:text-2xl">{destination.tag}</p>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <Link href={`/?destination=${destination.slug}#planner`} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 font-bold text-[#12313B] transition hover:-translate-y-0.5">Add this place to my trip <ArrowUpRight size={17} /></Link>
+                  <Link href={`/plan?destination=${destination.slug}#planner`} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 font-bold text-[#12313B] transition hover:-translate-y-0.5">Add this place to my trip <ArrowUpRight size={17} /></Link>
                   <a href={mapUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/60 bg-white/15 px-5 font-bold text-white backdrop-blur transition hover:bg-white/25"><MapPin size={17} />View map</a>
                 </div>
               </div>
@@ -90,7 +90,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 <p className="flex items-start gap-3"><MapPin size={19} className="mt-0.5 shrink-0" style={{ color: destination.color }} /><span className="text-sm leading-6"><b>Region</b><br />{destination.region}</span></p>
                 <p className="flex items-start gap-3"><Navigation size={19} className="mt-0.5 shrink-0" style={{ color: destination.color }} /><span className="text-sm leading-6"><b>Getting there</b><br />{destination.getting}</span></p>
               </div>
-              <Link href={`/?destination=${destination.slug}#planner`} style={{ background: destination.color }} className="mt-7 flex min-h-14 items-center justify-center gap-2 rounded-full px-4 text-center text-sm font-bold text-white transition hover:-translate-y-0.5">Plan this stop <ArrowUpRight size={17} /></Link>
+              <Link href={`/plan?destination=${destination.slug}#planner`} className="mt-7 flex min-h-14 items-center justify-center gap-2 rounded-full bg-[#086483] px-4 text-center text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#28b2d1]">Plan this stop <ArrowUpRight size={17} /></Link>
               <p className="mb-0 mt-3 text-center text-xs leading-5 text-[#12313B]/50">Travel times and services may vary by season and local conditions.</p>
             </div>
           </aside>

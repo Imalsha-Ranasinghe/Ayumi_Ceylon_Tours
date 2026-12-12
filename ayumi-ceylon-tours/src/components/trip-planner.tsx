@@ -120,7 +120,7 @@ export default function TripPlanner() {
           <p className="mt-2 text-xs text-white/50">Budget: {budget}</p>
         </div>
         <div>
-          <a href={href} className="flex min-h-14 items-center justify-center gap-2 rounded-full bg-[#FFC83D] px-4 text-center font-extrabold text-[#12313B] transition hover:-translate-y-0.5 hover:bg-[#ffda78]">Send your enquiry by email <Send size={17} /></a>
+          <a href={href} className="flex min-h-14 items-center justify-center gap-2 rounded-full bg-[#086483] px-4 text-center font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-[#28b2d1]">Send your enquiry by email <Send size={17} /></a>
           <button type="button" onClick={copyRequest} className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-white/20 text-sm font-bold text-white/85 transition hover:bg-white/10">{copied ? <Check size={16} /> : <Copy size={16} />}{copied ? "Enquiry copied" : "Copy enquiry"}</button>
           <p className="mb-0 mt-3 text-center text-xs leading-5 text-white/55">Your email app will open. If it does not, copy the enquiry instead.</p>
           <p className="mb-0 mt-1 text-center text-[10px] leading-4 text-white/40">To: {CONTACT_EMAIL}</p>

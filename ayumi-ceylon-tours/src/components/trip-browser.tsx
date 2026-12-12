@@ -33,7 +33,7 @@ export default function TripBrowser({ trips }: { trips: Trip[] }) {
               <p className="mb-0 mt-2 leading-7 text-[#12313B]/70">{trip.about}</p>
               <div className="mt-4 flex items-center gap-2 text-xs font-bold text-[#087F78]"><MapPinned size={15} />Places along the way</div>
               <div className="mt-2 flex flex-wrap gap-2">{trip.stops.map((stop) => <span key={stop} className="rounded-full bg-white/85 px-3 py-1.5 text-xs font-semibold text-[#12313B]">{stop}</span>)}</div>
-              <Link href={`/?trip=${trip.slug}#planner`} className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-bold text-white transition hover:gap-3" style={{ background: trip.color }}>
+              <Link href={`/plan?trip=${trip.slug}#planner`} className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#086483] px-4 text-sm font-bold text-white transition hover:gap-3 hover:bg-[#28b2d1]">
                 Ask about this itinerary <ArrowUpRight size={17} />
               </Link>
             </div>
