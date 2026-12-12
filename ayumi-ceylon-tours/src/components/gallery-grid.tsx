@@ -47,7 +47,7 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
           <button type="button" aria-label="Previous photo" onClick={(event) => { event.stopPropagation(); setActiveIndex((activeIndex - 1 + filtered.length) % filtered.length); }} className="absolute left-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#12313B] sm:left-8"><ChevronLeft /></button>
           <figure onClick={(event) => event.stopPropagation()} className="m-0 max-h-[88vh] max-w-[88vw] text-center">
             <img src={active.src} alt={active.cap} className="max-h-[78vh] max-w-full rounded-2xl object-contain shadow-2xl sm:rounded-3xl" />
-            <figcaption className="mt-3 text-sm font-bold text-white">{active.cap} ? {activeIndex + 1} / {filtered.length}</figcaption>
+            <figcaption className="mt-3 text-sm font-bold text-white">{active.cap} | {activeIndex + 1} / {filtered.length}</figcaption>
           </figure>
           <button type="button" aria-label="Next photo" onClick={(event) => { event.stopPropagation(); setActiveIndex((activeIndex + 1) % filtered.length); }} className="absolute right-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#12313B] sm:right-8"><ChevronRight /></button>
         </div>

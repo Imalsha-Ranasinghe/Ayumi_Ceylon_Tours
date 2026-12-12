@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Heart, Languages, Route } from "lucide-react";
 import { SiteNav, SiteFooter } from "@/components/site-nav";
-import TripPlanner from "@/components/trip-planner";
 import { destinations, trips, IMG } from "@/lib/data";
 
 const perks = [
@@ -20,7 +19,15 @@ export default function Home() {
     <>
       <SiteNav />
       <main className="overflow-hidden bg-white text-[#12313B]">
-        <section className="relative bg-gradient-to-br from-[#bbbcf8] via-[#d4ffd2] to-[#f9fcd2] px-[6%] pb-20 pt-32 sm:pt-40">
+        <section className="relative isolate px-[6%] pb-20 pt-32 sm:pt-40">
+          {/* Background photo */}
+          <div
+            className="absolute inset-0 -z-20 bg-cover bg-center"
+            style={{ backgroundImage: "url(/images/sl-hero.jpg)" }}
+          />
+          {/* Light overlay so the dark text stays readable */}
+          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-white/80 via-white/55 to-white/20 sm:bg-gradient-to-r" />
+
           <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold shadow-sm">
@@ -28,13 +35,13 @@ export default function Home() {
               </span>
               <h1 className="mt-6 text-balance text-[clamp(3rem,7.5vw,6.5rem)] font-extrabold leading-[1.04] tracking-[-.055em]">
                 A little island.{" "}
-                <span className="bg-gradient-to-r from-[#FF6B5B] via-[#FFA800] to-[#12B5A6] bg-clip-text text-transparent">A whole world.</span>
+                <span className="bg-gradient-to-r from-[#0c72c5] via-[#07adb9] to-[#ea4545] bg-clip-text text-transparent">A whole world.</span>
               </h1>
-              <p className="mt-6 max-w-xl text-lg leading-8 text-[#12313B]/75">
+              <p className="mt-6 max-w-xl text-lg leading-8 text-[#12313B]/75 font-bold">
                 Ride the tea-country railway, wander through living history and find your own quiet stretch of the Indian Ocean.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#planner" className="inline-flex min-h-14 items-center gap-2 rounded-full bg-[#FF6B5B] px-7 font-bold text-white shadow-xl shadow-[#FF6B5B]/25 transition hover:-translate-y-1 hover:bg-[#ed5b4e]">
+                <a href="/plan" className="inline-flex min-h-14 items-center gap-2 rounded-full bg-[#086483] px-7 font-bold text-white shadow-xl shadow-[#086483]/25 transition hover:-translate-y-1 hover:bg-[#28b2d1]">
                   Plan my trip <ArrowUpRight size={18} />
                 </a>
                 <Link href="/destinations" className="inline-flex min-h-14 items-center gap-2 rounded-full bg-white px-7 font-bold shadow-sm transition hover:-translate-y-1">
@@ -123,15 +130,32 @@ export default function Home() {
           ))}
         </section>
 
+        <section id="about" className="bg-[#F5FAF9] px-[6%] py-20 sm:py-24">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <div className="relative min-h-[300px] overflow-hidden rounded-[2rem] shadow-xl sm:min-h-[420px]">
+              <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${IMG.tea})` }} />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#12313B]/55 to-transparent" />
+              <p className="absolute bottom-6 left-6 right-6 mb-0 text-2xl font-extrabold text-white sm:text-3xl">A small island, many ways to explore.</p>
+            </div>
+            <div>
+              <p className="mb-2 text-sm font-bold tracking-[.15em] text-[#12A99B]">ABOUT US</p>
+              <h2 className="text-balance text-4xl font-extrabold tracking-tight sm:text-5xl">Travel Sri Lanka with a local team</h2>
+              <p className="mt-5 text-base leading-8 text-[#12313B]/70">We create private journeys that bring together Sri Lanka's ancient places, green highlands, wildlife and coastline. Our local team helps shape each route around your interests, travel dates and preferred pace.</p>
+              <p className="mt-4 text-base leading-8 text-[#12313B]/70">From the first idea to the final itinerary, we make it easier to explore the island in a way that feels personal and unhurried.</p>
+              <Link href="/plan" className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#086483] px-6 font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#28b2d1]">Plan a trip with us <ArrowUpRight size={17} /></Link>
+            </div>
+          </div>
+        </section>
+
         <section className="bg-[#F5FAF9] px-[6%] py-20 sm:py-24">
           <div className="mx-auto max-w-7xl">
             <p className="mb-2 text-sm font-bold tracking-[.15em] text-[#12A99B]">BEFORE YOU GO</p>
             <h2 className="text-balance text-4xl font-extrabold tracking-tight sm:text-5xl">A few useful things to know</h2>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <article className="rounded-3xl bg-white p-6 shadow-sm"><h3 className="font-extrabold">Entry requirements</h3><p className="mt-2 text-sm leading-6 text-[#12313B]/70">Visa and ETA rules can change. Check the latest official information before departure.</p><a className="mt-3 inline-block text-sm font-bold text-[#087F78] underline underline-offset-4" href="https://www.eta.gov.lk/" target="_blank" rel="noreferrer">Sri Lanka ETA ?</a></article>
-              <article className="rounded-3xl bg-white p-6 shadow-sm"><h3 className="font-extrabold">Travel advice</h3><p className="mt-2 text-sm leading-6 text-[#12313B]/70">Review your government travel advice and local guidance before your trip.</p><a className="mt-3 inline-block text-sm font-bold text-[#087F78] underline underline-offset-4" href="https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_006.html" target="_blank" rel="noreferrer">Japan MOFA travel advice ?</a></article>
-              <article className="rounded-3xl bg-white p-6 shadow-sm"><h3 className="font-extrabold">Getting around</h3><p className="mt-2 text-sm leading-6 text-[#12313B]/70">Combine scenic rail journeys and private transfers to make the most of your route.</p><Link className="mt-3 inline-block text-sm font-bold text-[#087F78] underline underline-offset-4" href="/trips">Explore sample trips ?</Link></article>
-              <article className="rounded-3xl bg-white p-6 shadow-sm"><h3 className="font-extrabold">Plan with our local team</h3><p className="mt-2 text-sm leading-6 text-[#12313B]/70">We can help you choose stops, travel times and a pace that suits you.</p><a className="mt-3 inline-block text-sm font-bold text-[#087F78] underline underline-offset-4" href="#planner">Share your trip ideas ?</a></article>
+              <article className="rounded-3xl bg-white p-6 shadow-sm"><h3 className="font-extrabold">Entry requirements</h3><p className="mt-2 text-sm leading-6 text-[#12313B]/70">Visa and ETA rules can change. Check the latest official information before departure.</p><a className="mt-3 inline-block text-sm font-bold text-[#087F78] underline underline-offset-4" href="https://www.eta.gov.lk/" target="_blank" rel="noreferrer">Official Sri Lanka ETA site</a></article>
+              <article className="rounded-3xl bg-white p-6 shadow-sm"><h3 className="font-extrabold">Travel advice</h3><p className="mt-2 text-sm leading-6 text-[#12313B]/70">Review your government travel advice and local guidance before your trip.</p><a className="mt-3 inline-block text-sm font-bold text-[#087F78] underline underline-offset-4" href="https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_006.html" target="_blank" rel="noreferrer">Japan MOFA travel advice</a></article>
+              <article className="rounded-3xl bg-white p-6 shadow-sm"><h3 className="font-extrabold">Getting around</h3><p className="mt-2 text-sm leading-6 text-[#12313B]/70">Combine scenic rail journeys and private transfers to make the most of your route.</p><Link className="mt-3 inline-block text-sm font-bold text-[#087F78] underline underline-offset-4" href="/trips">Explore sample trips</Link></article>
+              <article className="rounded-3xl bg-white p-6 shadow-sm"><h3 className="font-extrabold">Plan with our local team</h3><p className="mt-2 text-sm leading-6 text-[#12313B]/70">We can help you choose stops, travel times and a pace that suits you.</p><a className="mt-3 inline-block text-sm font-bold text-[#087F78] underline underline-offset-4" href="/plan">Share your trip ideas</a></article>
             </div>
           </div>
         </section>
@@ -147,14 +171,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="planner" className="scroll-mt-24 bg-gradient-to-br from-[#FFF3D1] via-[#FFECE8] to-[#DDF6F3] px-[6%] py-20 sm:py-24">
-          <div className="mx-auto max-w-6xl">
-            <p className="mb-2 text-sm font-bold tracking-[.15em] text-[#087F78]">YOUR JOURNEY, YOUR WAY</p>
-            <h2 className="text-balance text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">Tell us what you would love to see</h2>
-            <p className="mb-10 mt-3 text-lg text-[#12313B]/70">Choose a few preferences and we will prepare your trip request.</p>
-            <TripPlanner />
-          </div>
-        </section>
+
       </main>
       <SiteFooter />
     </>
