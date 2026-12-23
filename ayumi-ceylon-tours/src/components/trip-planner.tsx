@@ -11,8 +11,8 @@ const durations = ["7-9 days", "10-12 days", "13 days or more"];
 const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December", "Not decided"];
 const departurePoints = ["Tokyo (Haneda / Narita)", "Osaka (Kansai)", "Nagoya", "Fukuoka", "Other / not decided"];
 
-const selectedChip = "bg-[#12313B] text-white shadow-lg shadow-[#12313B]/15";
-const unselectedChip = "bg-white text-[#12313B] shadow-sm hover:-translate-y-0.5 hover:bg-[#F1F9F7]";
+const selectedChip = "bg-ink text-white shadow-lg shadow-ink/15";
+const unselectedChip = "bg-white text-ink shadow-sm hover:-translate-y-0.5 hover:bg-mist";
 const chipClass = "inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-bold transition";
 
 export default function TripPlanner() {
@@ -73,7 +73,7 @@ export default function TripPlanner() {
 
   const renderChips = (label: string, items: string[], selected: string[], onToggle: (item: string) => void) => (
     <fieldset>
-      <legend className="mb-3 text-sm font-extrabold text-[#12313B]">{label}</legend>
+      <legend className="mb-3 text-sm font-extrabold text-ink">{label}</legend>
       <div className="flex flex-wrap gap-2">
         {items.map((item) => {
           const active = selected.includes(item);
@@ -85,10 +85,10 @@ export default function TripPlanner() {
 
   const placeNames = destinations.map((destination) => destination.name);
   const selectedPlaceNames = places.map((slug) => destinations.find((destination) => destination.slug === slug)?.name ?? "");
-  const selectClass = "mt-2 min-h-12 w-full rounded-xl border border-[#12313B]/10 bg-white px-3 text-sm text-[#12313B] outline-none focus:border-[#12B5A6] focus:ring-2 focus:ring-[#12B5A6]/15";
+  const selectClass = "mt-2 min-h-12 w-full rounded-xl border border-ink/10 bg-white px-3 text-sm text-ink outline-none focus:border-red focus:ring-2 focus:ring-red/15";
 
   return (
-    <div className="grid gap-6 rounded-[2rem] border border-white bg-white/80 p-5 shadow-xl shadow-[#12313B]/10 backdrop-blur sm:p-8 lg:grid-cols-[1.4fr_1fr]">
+    <div className="grid gap-6 rounded-[2rem] border border-white bg-white/80 p-5 shadow-xl shadow-ink/10 backdrop-blur sm:p-8 lg:grid-cols-[1.4fr_1fr]">
       <div className="space-y-7">
         {renderChips("What kind of trip would you like? (Choose all that apply)", interests, picked, (item) => toggle(picked, setPicked, item))}
         {renderChips("Where would you like to go? (Choose all that apply)", placeNames, selectedPlaceNames, (name) => {
@@ -96,7 +96,7 @@ export default function TripPlanner() {
           if (place) toggle(places, setPlaces, place.slug);
         })}
 
-        {suggestedTrip && <p className="-mt-4 rounded-xl bg-[#E6F8F5] px-4 py-3 text-sm font-bold text-[#087F78]">Selected sample itinerary: {suggestedTrip}</p>}
+        {suggestedTrip && <p className="-mt-4 rounded-xl bg-mist px-4 py-3 text-sm font-bold text-navy">Selected sample itinerary: {suggestedTrip}</p>}
 
         <div className="grid gap-5 sm:grid-cols-2">
           <label className="text-sm font-extrabold">Trip length<select className={selectClass} value={days} onChange={(event) => setDays(event.target.value)}>{durations.map((item) => <option key={item}>{item}</option>)}</select></label>
@@ -110,9 +110,9 @@ export default function TripPlanner() {
         </div>
       </div>
 
-      <aside className="flex flex-col justify-between gap-7 rounded-[1.75rem] bg-[#12313B] p-6 text-white sm:p-8">
+      <aside className="flex flex-col justify-between gap-7 rounded-[1.75rem] bg-ink p-6 text-white sm:p-8">
         <div>
-          <p className="text-sm font-bold text-[#A9E4D0]">Your trip request</p>
+          <p className="text-sm font-bold text-blush-200">Your trip request</p>
           <p className="mt-4 text-3xl font-extrabold tracking-tight">{days}</p>
           <p className="mt-2 text-sm text-white/65">{month === "Not decided" ? "Travel dates are flexible" : `Travel month: ${month}`} / {departure} / {travellers}</p>
           <p className="mt-5 text-sm leading-7 text-white/85">{selectedPlaces.join(" / ") || "Destinations to be discussed"}</p>
@@ -120,7 +120,7 @@ export default function TripPlanner() {
           <p className="mt-2 text-xs text-white/50">Budget: {budget}</p>
         </div>
         <div>
-          <a href={href} className="flex min-h-14 items-center justify-center gap-2 rounded-full bg-[#086483] px-4 text-center font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-[#28b2d1]">Send your enquiry by email <Send size={17} /></a>
+          <a href={href} className="flex min-h-14 items-center justify-center gap-2 rounded-full bg-navy px-4 text-center font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-red">Send your enquiry by email <Send size={17} /></a>
           <button type="button" onClick={copyRequest} className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-white/20 text-sm font-bold text-white/85 transition hover:bg-white/10">{copied ? <Check size={16} /> : <Copy size={16} />}{copied ? "Enquiry copied" : "Copy enquiry"}</button>
           <p className="mb-0 mt-3 text-center text-xs leading-5 text-white/55">Your email app will open. If it does not, copy the enquiry instead.</p>
           <p className="mb-0 mt-1 text-center text-[10px] leading-4 text-white/40">To: {CONTACT_EMAIL}</p>

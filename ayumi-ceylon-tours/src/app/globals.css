@@ -1,21 +1,31 @@
 @import "tailwindcss";
 
+/* Brand palette taken from the Ayumi Ceylon Tours logo: dark navy + light red */
 @theme {
   --font-sans: var(--font-body);
   --font-display: var(--font-heading);
-  --color-ocean: #367f9a;
-  --color-deep: #174653;
-  --color-mint: #e6f3ec;
-  --color-mist: #edf7fa;
-  --color-leaf: #a9d9bd;
-  --color-coral: #d96f62;
-  --color-ink: #203f49;
-  --color-muted: #627d84;
-  --color-line: #dcebf0;
+
+  --color-navy: #0b1f6e;        /* logo navy: primary buttons, links, active states */
+  --color-navy-deep: #07154d;   /* dark bands, footer, image overlays */
+  --color-ink: #0e1a4a;         /* body and heading text */
+  --color-red: #e23a44;         /* light red accent: hovers, badges, icons */
+  --color-red-deep: #c81e28;    /* logo red, for small text that needs contrast */
+  --color-blush: #fdedee;       /* soft red background */
+  --color-blush-200: #f8b4b8;   /* light red text on dark backgrounds */
+  --color-mist: #eef1fa;        /* soft navy background */
+  --color-mist-200: #dce2f5;    /* soft navy hover */
+  --color-snow: #f7f8fc;        /* section background */
+
+  --animate-plane-float: plane-float 4s ease-in-out infinite;
+}
+
+@keyframes plane-float {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(4px, -6px); }
 }
 
 @layer base {
   :focus-visible {
-    @apply outline-3 outline-ocean outline-offset-4;
+    @apply outline-3 outline-navy outline-offset-4;
   }
 }
